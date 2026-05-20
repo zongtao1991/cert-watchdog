@@ -1,0 +1,34 @@
+# 测试配置 — dry-run 验证用
+thresholds:
+  critical: 0
+  urgent: 7
+  warning: 14
+  notice: 30
+
+feishu:
+  webhook_url: ""
+  secret: ""
+  min_level: "warning"
+
+tls:
+  timeout: 10
+  targets:
+    - host: "google.com"
+      port: 443
+      name: "Google"
+    - host: "github.com"
+      port: 443
+      name: "GitHub"
+    - host: "baidu.com"
+      port: 443
+      name: "百度"
+
+kubernetes:
+  clusters: []
+
+domains:
+  targets:
+    - domain: "google.com"
+      name: "Google"
+    - domain: "baidu.com"
+      name: "百度"

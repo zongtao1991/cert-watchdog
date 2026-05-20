@@ -1,0 +1,63 @@
+# cert-watchdog 配置文件
+# 复制为 config.yaml 后修改
+
+# 告警阈值（天）
+thresholds:
+  critical: 0    # ≤0 天 → 🔴 已过期
+  urgent: 7      # 1-7 天 → 🟠 紧急
+  warning: 14    # 8-14 天 → 🟡 警告
+  notice: 30     # 15-30 天 → 🔵 注意
+                 # >30 天 → ✅ 正常
+
+# 飞书 Webhook 配置
+feishu:
+  webhook_url: "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_HOOK_ID"
+  secret: ""              # 可选：签名密钥
+  min_level: "warning"    # 最低推送级别: critical / urgent / warning / notice / ok
+
+# HTTPS/TLS 证书检测
+tls:
+  timeout: 10    # 连接超时（秒）
+  targets:
+    - host: "example.com"
+      port: 443
+      name: "主站"
+    - host: "api.example.com"
+      port: 443
+      name: "API 网关"
+    # - host: "mail.example.com"
+    #   port: 993
+    #   name: "IMAP 邮箱"
+
+# Kubernetes 证书检测
+kubernetes:
+  clusters:
+    - name: "prod-cluster"
+      # 方式一：解析 kubeconfig 内嵌证书
+      kubeconfig: "~/.kube/config"
+      # 方式二：直接指定 PEM 文件
+      pem_files:
+        - path: "/etc/kubernetes/pki/apiserver.crt"
+          name: "apiserver"
+        - path: "/etc/kubernetes/pki/apiserver-kubelet-client.crt"
+          name: "apiserver-kubelet-client"
+        - path: "/etc/kubernetes/pki/front-proxy-client.crt"
+          name: "front-proxy-client"
+        - path: "/etc/kubernetes/pki/etcd/server.crt"
+          name: "etcd-server"
+        - path: "/etc/kubernetes/pki/etcd/peer.crt"
+          name: "etcd-peer"
+        - path: "/etc/kubernetes/pki/etcd/healthcheck-client.crt"
+          name: "etcd-healthcheck"
+    # - name: "staging-cluster"
+    #   kubeconfig: "~/.kube/staging-config"
+
+# 域名到期检测
+domains:
+  targets:
+    - domain: "example.com"
+      name: "主域名"
+    - domain: "example.cn"
+      name: "中国域名"
+    # - domain: "example.io"
+    #   name: "技术博客"

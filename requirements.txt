@@ -1,0 +1,5 @@
+cryptography>=41.0.0
+python-whois>=0.9.4
+requests>=2.31.0
+PyYAML>=6.0
+rich>=13.0.0
